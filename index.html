@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EMORCE 500 • ABYSS WEBHOOK</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Creepster&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+        
+        :root {
+            --blood: #c02626;
+            --void: #0a0a0a;
+            --demon: #6b21a8;
+        }
+        
+        * { transition: all 0.15s cubic-bezier(0.23, 1, 0.32, 1); }
+        
+        body {
+            background: linear-gradient(145deg, #0a0a0a 0%, #1a0000 50%, #110022 100%);
+            color: #e0e0e0;
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .glitch {
+            animation: glitch 1.2s infinite alternate;
+        }
+        
+        @keyframes glitch {
+            0% { text-shadow: 2px 2px #c02626, -2px -2px #6b21a8; }
+            100% { text-shadow: -2px -2px #c02626, 2px 2px #6b21a8; }
+        }
+        
+        .demon-glow {
+            box-shadow: 0 0 60px -15px rgb(192 38 38),
+                        0 0 100px -30px rgb(107 33 168);
+        }
+        
+        .logo-font {
+            font-family: 'Creepster', system-ui;
+        }
+        
+        .card {
+            background: rgba(15, 15, 15, 0.95);
+            border: 1px solid #4c1d95;
+        }
+        
+        .input-field {
+            background: #111;
+            border: 1px solid #4c1d95;
+        }
+        
+        .input-field:focus {
+            border-color: #c02626;
+            box-shadow: 0 0 0 4px rgba(192, 38, 38, 0.3);
+        }
+        
+        .btn-blood {
+            background: linear-gradient(90deg, #c02626, #991b1b);
+        }
+        
+        /* DISCORD PREVIEW STYLES */
+        .discord-preview {
+            background: #36393f;
+            border-radius: 8px;
+            padding: 20px;
+            font-family: 'Inter', sans-serif;
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.8);
+        }
+        
+        .discord-message {
+            display: flex;
+            gap: 16px;
+            padding: 4px 0;
+        }
+        
+        .discord-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+        
+        .discord-content {
+            flex: 1;
+        }
+        
+        .discord-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 2px;
+        }
+        
+        .discord-username {
+            font-weight: 600;
+            color: #fff;
+        }
+        
+        .discord-app-tag {
+            background: #3ba55c;
+            color: white;
+            font-size: 10px;
+            padding: 1px 4px;
+            border-radius: 3px;
+            font-weight: 500;
+        }
+        
+        .discord-timestamp {
+            color: #72767d;
+            font-size: 12px;
+        }
+        
+        .discord-text {
+            color: #dcddde;
+            line-height: 1.4;
+        }
+        
+        .discord-embed {
+            margin-top: 8px;
+            border-left: 4px solid #c02626;
+            background: #2f3136;
+            border-radius: 4px;
+            overflow: hidden;
+            max-width: 520px;
+        }
+        
+        .discord-embed-content {
+            padding: 12px;
+        }
+    </style>
+</head>
+<body class="bg-black text-white">
+    <div class="min-h-screen flex flex-col">
+        <!-- DEMONIC HEADER -->
+        <header class="border-b border-red-900 bg-black/90 backdrop-blur-xl sticky top-0 z-50">
+            <div class="max-w-screen-2xl mx-auto px-8 py-6 flex items-center justify-between">
+                <div class="flex items-center gap-4">
+                    <div class="w-14 h-14 bg-gradient-to-br from-red-600 via-purple-700 to-black rounded-2xl flex items-center justify-center text-4xl logo-font border-2 border-red-500">☠︎</div>
+                    <div>
+                        <span class="text-4xl font-bold logo-font tracking-[-4px] glitch">EMORCE</span>
+                        <span class="text-4xl font-bold text-red-600 logo-font tracking-[-4px]">500</span>
+                    </div>
+                </div>
+                
+                <div class="flex items-center gap-8 text-sm font-medium tracking-widest">
+                    <a href="#" class="hover:text-red-400 flex items-center gap-2"><i class="fa-solid fa-skull"></i> VOID TOOLS</a>
+                    <a href="#" class="text-red-500 flex items-center gap-2"><i class="fa-solid fa-hook"></i> WEBHOOK RITUAL</a>
+                    <a href="#" class="hover:text-red-400 flex items-center gap-2"><i class="fa-solid fa-bolt"></i> NUKE</a>
+                </div>
+                
+                <div class="px-6 py-3 bg-red-950/50 border border-red-800 rounded-full text-xs flex items-center gap-3">
+                    <div class="w-3 h-3 bg-red-500 rounded-full animate-pulse"></div>
+                    <span class="uppercase tracking-widest">ABYSS CONNECTION STABLE</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="flex-1 max-w-screen-2xl mx-auto w-full px-8 py-12 grid grid-cols-1 xl:grid-cols-12 gap-10">
+            
+            <!-- LEFT: RITUAL CONTROLS -->
+            <div class="xl:col-span-5 space-y-10">
+                <div>
+                    <h1 class="text-6xl font-black logo-font tracking-tighter text-red-500 glitch">WEBHOOK RITUAL</h1>
+                    <p class="text-red-400/80 text-xl mt-2">Summon • Corrupt • Destroy</p>
+                </div>
+
+                <!-- WEBHOOK URL + PROFILE CORRUPTION -->
+                <div class="card rounded-3xl p-8 demon-glow">
+                    <div class="uppercase text-xs tracking-[3px] text-red-400 mb-4">SACRIFICIAL URL</div>
+                    <div class="flex gap-3 mb-6">
+                        <input id="webhookUrl" type="text" placeholder="https://discord.com/api/webhooks/..." 
+                               class="input-field flex-1 px-6 py-6 rounded-2xl font-mono text-sm">
+                        <button onclick="loadWebhook()" 
+                                class="btn-blood px-12 py-6 rounded-2xl font-bold text-lg hover:brightness-110">SUMMON</button>
+                    </div>
+
+                    <!-- PROFILE CORRUPTION SECTION -->
+                    <div class="border-t border-red-900 pt-6">
+                        <div class="uppercase text-xs tracking-[3px] text-red-400 mb-4 flex items-center gap-2">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> CORRUPT WEBHOOK PROFILE
+                        </div>
+                        <div class="grid grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-red-400 text-xs tracking-widest mb-3">NEW DEMON NAME</label>
+                                <input id="newWebhookName" type="text" 
+                                       class="input-field w-full px-6 py-5 rounded-2xl" 
+                                       placeholder="New Webhook Name">
+                            </div>
+                            <div>
+                                <label class="block text-red-400 text-xs tracking-widest mb-3">NEW DEMON AVATAR URL</label>
+                                <input id="newWebhookAvatar" type="text" 
+                                       class="input-field w-full px-6 py-5 rounded-2xl" 
+                                       placeholder="https://i.imgur.com/...">
+                            </div>
+                        </div>
+                        <button onclick="updateWebhookProfile()" 
+                                class="mt-6 w-full py-5 bg-gradient-to-r from-purple-700 to-red-700 hover:from-purple-600 hover:to-red-600 rounded-2xl font-bold text-lg">
+                            CORRUPT PROFILE
+                        </button>
+                    </div>
+
+                    <div id="webhookInfo" class="mt-6 hidden bg-black/60 p-5 rounded-2xl border border-red-900 text-sm"></div>
+                </div>
+
+                <!-- TABS -->
+                <div class="flex border-b border-red-900">
+                    <button onclick="switchTab(0)" id="tab0" class="tab-active flex-1 py-6 text-xl font-bold">PLAIN BLOOD</button>
+                    <button onclick="switchTab(1)" id="tab1" class="flex-1 py-6 text-xl font-bold">DEMONIC EMBED</button>
+                    <button onclick="switchTab(2)" id="tab2" class="flex-1 py-6 text-xl font-bold">MASS RITUAL</button>
+                </div>
+
+                <!-- PLAIN -->
+                <div id="plainPanel">
+                    <div class="card rounded-3xl p-8 space-y-8">
+                        <div>
+                            <label class="block text-red-400 text-xs tracking-widest mb-3">BLOOD MESSAGE</label>
+                            <textarea id="plainContent" rows="7" class="input-field w-full px-6 py-5 rounded-2xl" placeholder="Let the screams echo..."></textarea>
+                        </div>
+                        <div class="grid grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-red-400 text-xs tracking-widest mb-3">SEND AS NAME</label>
+                                <input id="overrideName" type="text" class="input-field w-full px-6 py-5 rounded-2xl" value="EMORCE 500">
+                            </div>
+                            <div>
+                                <label class="block text-red-400 text-xs tracking-widest mb-3">SEND AS AVATAR</label>
+                                <input id="overrideAvatar" type="text" class="input-field w-full px-6 py-5 rounded-2xl" placeholder="https://i.imgur.com/...">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DEMONIC EMBED -->
+                <div id="embedPanel" class="hidden">
+                    <div class="card rounded-3xl p-8 space-y-8">
+                        <div class="grid grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-red-400 text-xs tracking-widest mb-3">EMBED TITLE</label>
+                                <input id="embedTitle" type="text" class="input-field w-full px-6 py-5 rounded-2xl" placeholder="RITUAL COMPLETE">
+                            </div>
+                            <div>
+                                <label class="block text-red-400 text-xs tracking-widest mb-3">COLOR</label>
+                                <input id="embedColor" type="color" value="#c02626" class="w-full h-14 bg-transparent border border-red-900 rounded-2xl p-1">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-red-400 text-xs tracking-widest mb-3">DESCRIPTION</label>
+                            <textarea id="embedDesc" rows="4" class="input-field w-full px-6 py-5 rounded-2xl"></textarea>
+                        </div>
+                        
+                        <div class="grid grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-red-400 text-xs tracking-widest mb-3">THUMBNAIL</label>
+                                <input id="embedThumb" type="text" class="input-field w-full px-6 py-5 rounded-2xl" placeholder="https://...">
+                            </div>
+                            <div>
+                                <label class="block text-red-400 text-xs tracking-widest mb-3">IMAGE</label>
+                                <input id="embedImage" type="text" class="input-field w-full px-6 py-5 rounded-2xl" placeholder="https://...">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-red-400 text-xs tracking-widest mb-3">AUTHOR NAME</label>
+                                <input id="embedAuthorName" type="text" class="input-field w-full px-6 py-5 rounded-2xl">
+                            </div>
+                            <div>
+                                <label class="block text-red-400 text-xs tracking-widest mb-3">AUTHOR ICON</label>
+                                <input id="embedAuthorIcon" type="text" class="input-field w-full px-6 py-5 rounded-2xl">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-red-400 text-xs tracking-widest mb-3">FIELDS OF TORMENT</label>
+                            <div id="fieldsContainer" class="space-y-4"></div>
+                            <button onclick="addField()" class="mt-4 w-full py-4 border border-dashed border-red-700 hover:border-red-500 rounded-2xl text-red-400">
+                                + ADD FIELD OF PAIN
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MASS RITUAL -->
+                <div id="massPanel" class="hidden card rounded-3xl p-8">
+                    <label class="block text-red-400 text-xs tracking-widest mb-3">MASS MESSAGE COUNT</label>
+                    <input id="massCount" type="number" value="10" class="input-field w-full px-6 py-5 rounded-2xl text-center text-4xl font-bold">
+                    <button onclick="massSend()" class="mt-8 w-full btn-blood py-8 text-2xl font-black tracking-widest">UNLEASH THE HORDE</button>
+                </div>
+
+                <!-- ACTIONS -->
+                <div class="flex gap-4 pt-4">
+                    <button onclick="sendMessage()" class="flex-1 btn-blood py-8 text-2xl font-black rounded-3xl flex items-center justify-center gap-4 hover:scale-105">
+                        <i class="fa-solid fa-droplet"></i> SEND TO THE VOID
+                    </button>
+                    <button onclick="copyJSON()" class="px-10 py-8 border border-purple-800 hover:border-purple-500 rounded-3xl">
+                        <i class="fa-solid fa-code text-3xl"></i>
+                    </button>
+                    <button onclick="deleteWebhook()" class="px-10 py-8 border border-red-800 hover:border-red-500 text-red-400 hover:text-red-500 rounded-3xl">
+                        <i class="fa-solid fa-skull text-3xl"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- RIGHT: LIVE RITUAL PREVIEW -->
+            <div class="xl:col-span-7">
+                <div class="sticky top-8">
+                    <div class="flex justify-between mb-6 px-4">
+                        <div class="uppercase text-xs tracking-[4px] text-red-400 flex items-center gap-2">
+                            <span class="w-2 h-2 bg-red-500 rounded-full animate-pulse"></span>
+                            LIVE SACRIFICE PREVIEW
+                        </div>
+                    </div>
+                    
+                    <div class="discord-preview" id="preview">
+                        <div class="discord-message">
+                            <img id="prevAvatar" src="https://cdn.discordapp.com/embed/avatars/0.png" class="discord-avatar" alt="">
+                            <div class="discord-content">
+                                <div class="discord-header">
+                                    <span id="prevName" class="discord-username">EMORCE 500</span>
+                                    <span class="discord-app-tag">APP</span>
+                                    <span class="discord-timestamp">Today at 8:00 AM</span>
+                                </div>
+                                <div id="prevContent" class="discord-text"></div>
+                                
+                                <!-- Embed -->
+                                <div id="prevEmbed" class="discord-embed hidden">
+                                    <div class="discord-embed-content">
+                                        <div id="embedAuthorPrev" class="flex items-center gap-3 mb-3 hidden">
+                                            <img id="embedAuthorIconPrev" class="w-6 h-6 rounded-full" alt="">
+                                            <span id="embedAuthorNamePrev" class="text-white font-medium"></span>
+                                        </div>
+                                        <div id="embedTitlePrev" class="text-[#00b0f4] font-bold text-lg"></div>
+                                        <div id="embedDescPrev" class="text-[#dcddde] mt-1 text-sm"></div>
+                                        <div id="embedFieldsPrev" class="grid grid-cols-2 gap-4 mt-4 text-sm"></div>
+                                    </div>
+                                    <img id="embedImagePrev" class="w-full hidden" alt="">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentWebhookURL = "";
+        let currentTab = 0;
+        let fields = [];
+
+        function switchTab(tab) {
+            currentTab = tab;
+            document.getElementById('tab0').classList.toggle('bg-red-600', tab === 0);
+            document.getElementById('tab1').classList.toggle('bg-red-600', tab === 1);
+            document.getElementById('tab2').classList.toggle('bg-red-600', tab === 2);
+            
+            document.getElementById('plainPanel').classList.toggle('hidden', tab !== 0);
+            document.getElementById('embedPanel').classList.toggle('hidden', tab !== 1);
+            document.getElementById('massPanel').classList.toggle('hidden', tab !== 2);
+            updatePreview();
+        }
+
+        async function loadWebhook() {
+            const url = document.getElementById('webhookUrl').value.trim();
+            if (!url) return alert("FEED ME A WEBHOOK");
+            
+            currentWebhookURL = url;
+            
+            try {
+                const res = await fetch(url);
+                const data = await res.json();
+                
+                const info = document.getElementById('webhookInfo');
+                info.innerHTML = `
+                    <div class="flex gap-8 text-sm">
+                        <div><span class="text-red-400">CURRENT NAME:</span> ${data.name || 'Unnamed Demon'}</div>
+                        <div><span class="text-red-400">CHANNEL:</span> ${data.channel_id}</div>
+                    </div>
+                `;
+                info.classList.remove('hidden');
+            } catch(e) {
+                document.getElementById('webhookInfo').innerHTML = `<span class="text-red-400">DEMON SUMMONED</span>`;
+                document.getElementById('webhookInfo').classList.remove('hidden');
+            }
+            updatePreview();
+        }
+
+        async function updateWebhookProfile() {
+            if (!currentWebhookURL) return alert("SUMMON A WEBHOOK FIRST");
+            
+            const newName = document.getElementById('newWebhookName').value.trim();
+            const newAvatar = document.getElementById('newWebhookAvatar').value.trim();
+            
+            if (!newName && !newAvatar) return alert("ENTER NAME OR AVATAR");
+            
+            try {
+                const payload = {};
+                if (newName) payload.name = newName;
+                if (newAvatar) payload.avatar = newAvatar;
+                
+                const res = await fetch(currentWebhookURL, {
+                    method: "PATCH",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload)
+                });
+                
+                if (res.ok) {
+                    alert("WEBHOOK PROFILE SUCCESSFULLY CORRUPTED");
+                    loadWebhook();
+                } else {
+                    alert("CORRUPTION FAILED");
+                }
+            } catch(e) {
+                alert("ERROR CORRUPTING PROFILE");
+            }
+        }
+
+        function addField() {
+            const id = Date.now();
+            fields.push({id});
+            
+            const container = document.getElementById('fieldsContainer');
+            const div = document.createElement('div');
+            div.className = "grid grid-cols-2 gap-4 border border-red-900 p-5 rounded-2xl";
+            div.innerHTML = `
+                <input type="text" placeholder="Field Name" class="input-field px-5 py-4 rounded-2xl" id="field-name-${id}">
+                <input type="text" placeholder="Field Value" class="input-field px-5 py-4 rounded-2xl" id="field-val-${id}">
+                <button onclick="removeField(${id})" class="col-span-2 text-red-500 text-sm py-2">✕ REMOVE TORMENT</button>
+            `;
+            container.appendChild(div);
+            updatePreview();
+        }
+
+        function removeField(id) {
+            fields = fields.filter(f => f.id !== id);
+            const container = document.getElementById('fieldsContainer');
+            const els = container.querySelectorAll('div');
+            for (let el of els) {
+                if (el.querySelector(`button[onclick="removeField(${id})"]`)) {
+                    el.remove();
+                    break;
+                }
+            }
+            updatePreview();
+        }
+
+        function updatePreview() {
+            // Username & Avatar
+            const nameEl = document.getElementById('prevName');
+            nameEl.textContent = document.getElementById('overrideName').value || "EMORCE 500";
+            
+            const avatarUrl = document.getElementById('overrideAvatar').value;
+            if (avatarUrl) {
+                document.getElementById('prevAvatar').src = avatarUrl;
+            }
+
+            // Plain content
+            const plainText = document.getElementById('plainContent').value || "hi";
+            document.getElementById('prevContent').innerHTML = plainText.replace(/\n/g, '<br>');
+
+            const embedDiv = document.getElementById('prevEmbed');
+            
+            if (currentTab === 1) {
+                embedDiv.classList.remove('hidden');
+                
+                document.getElementById('embedTitlePrev').textContent = document.getElementById('embedTitle').value || "";
+                document.getElementById('embedDescPrev').textContent = document.getElementById('embedDesc').value || "";
+                
+                // Author
+                const authorName = document.getElementById('embedAuthorName').value;
+                const authorPrev = document.getElementById('embedAuthorPrev');
+                if (authorName) {
+                    authorPrev.classList.remove('hidden');
+                    document.getElementById('embedAuthorNamePrev').textContent = authorName;
+                    const iconUrl = document.getElementById('embedAuthorIcon').value;
+                    if (iconUrl) document.getElementById('embedAuthorIconPrev').src = iconUrl;
+                } else {
+                    authorPrev.classList.add('hidden');
+                }
+                
+                // Image
+                const imgUrl = document.getElementById('embedImage').value;
+                const imgEl = document.getElementById('embedImagePrev');
+                if (imgUrl) {
+                    imgEl.src = imgUrl;
+                    imgEl.classList.remove('hidden');
+                } else {
+                    imgEl.classList.add('hidden');
+                }
+                
+                // Fields
+                const fieldsContainer = document.getElementById('embedFieldsPrev');
+                fieldsContainer.innerHTML = '';
+                fields.forEach(f => {
+                    const fname = document.getElementById(`field-name-${f.id}`)?.value;
+                    const fval = document.getElementById(`field-val-${f.id}`)?.value;
+                    if (fname || fval) {
+                        const fieldHTML = `
+                            <div>
+                                <div class="text-[#00b0f4] text-sm font-medium">${fname || ''}</div>
+                                <div class="text-[#dcddde]">${fval || ''}</div>
+                            </div>
+                        `;
+                        fieldsContainer.innerHTML += fieldHTML;
+                    }
+                });
+            } else {
+                embedDiv.classList.add('hidden');
+            }
+        }
+
+        async function sendMessage() {
+            if (!currentWebhookURL) return alert("SUMMON A WEBHOOK FIRST, FOOL");
+            
+            let payload = {};
+            
+            if (currentTab === 0) {
+                payload.content = document.getElementById('plainContent').value;
+            } else if (currentTab === 1) {
+                const embed = {
+                    title: document.getElementById('embedTitle').value,
+                    description: document.getElementById('embedDesc').value,
+                    color: parseInt(document.getElementById('embedColor').value.replace('#',''), 16),
+                    author: document.getElementById('embedAuthorName').value ? {
+                        name: document.getElementById('embedAuthorName').value,
+                        icon_url: document.getElementById('embedAuthorIcon').value
+                    } : undefined,
+                    thumbnail: document.getElementById('embedThumb').value ? { url: document.getElementById('embedThumb').value } : undefined,
+                    image: document.getElementById('embedImage').value ? { url: document.getElementById('embedImage').value } : undefined,
+                    fields: fields.map(f => ({
+                        name: document.getElementById(`field-name-${f.id}`).value,
+                        value: document.getElementById(`field-val-${f.id}`).value,
+                        inline: true
+                    })).filter(f => f.name)
+                };
+                payload.embeds = [embed];
+            }
+            
+            payload.username = document.getElementById('overrideName').value;
+            payload.avatar_url = document.getElementById('overrideAvatar').value;
+            
+            Object.keys(payload).forEach(key => {
+                if (!payload[key]) delete payload[key];
+            });
+            
+            try {
+                const res = await fetch(currentWebhookURL, {
+                    method: "POST",
+                    headers: {"Content-Type": "application/json"},
+                    body: JSON.stringify(payload)
+                });
+                
+                if (res.ok || res.status === 204) {
+                    const notif = document.createElement('div');
+                    notif.style.cssText = "position:fixed;bottom:30px;right:30px;background:#991b1b;color:white;padding:20px 40px;border-radius:9999px;font-weight:bold;z-index:100;";
+                    notif.textContent = "THE VOID HAS BEEN FED";
+                    document.body.appendChild(notif);
+                    setTimeout(() => notif.remove(), 2200);
+                }
+            } catch(e) {}
+        }
+
+        async function massSend() {
+            const count = parseInt(document.getElementById('massCount').value) || 5;
+            for (let i = 0; i < count; i++) {
+                await sendMessage();
+                await new Promise(r => setTimeout(r, 800));
+            }
+        }
+
+        function copyJSON() {
+            let payload = {};
+            navigator.clipboard.writeText(JSON.stringify(payload, null, 2));
+            alert("RITUAL CODE COPIED TO CLIPBOARD");
+        }
+
+        async function deleteWebhook() {
+            if (!currentWebhookURL || !confirm("ERASE THIS DEMON FROM EXISTENCE?")) return;
+            try {
+                await fetch(currentWebhookURL, { method: "DELETE" });
+                alert("DEMON BANISHED");
+                currentWebhookURL = "";
+                document.getElementById('webhookInfo').classList.add('hidden');
+            } catch(e) {}
+        }
+
+        document.querySelectorAll('input, textarea').forEach(el => {
+            el.addEventListener('input', updatePreview);
+        });
+
+        window.onload = () => {
+            switchTab(0);
+            updatePreview();
+        };
+    </script>
+</body>
+</html>
